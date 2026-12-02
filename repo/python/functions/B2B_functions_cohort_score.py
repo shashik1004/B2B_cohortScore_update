@@ -289,7 +289,7 @@ class B2BPricingReporter:
               AND o.FundDt BETWEEN :begin_dt AND :end_dt
               AND o.MortgageType <> 'Reverse'
               AND NOT EXISTS (
-                  SELECT 1 FROM Analytics_Rpt.md.B2BPricingHist h
+                  SELECT 1 FROM Analytics_Rpt.md.B2BPricingHist2 h
                   WHERE h.LoanNum = o.LoanNum
                     AND (h.ResolType = 'XFER' OR h.Channel = 'Bulk')
               )
@@ -352,7 +352,7 @@ class B2BPricingReporter:
               AND a.FundedLoanAmt > 0
               AND a.MortgageType <> 'Reverse'
               AND NOT EXISTS (
-                  SELECT 1 FROM Analytics_Rpt.md.B2BPricingHist h
+                  SELECT 1 FROM Analytics_Rpt.md.B2BPricingHist2 h
                   WHERE h.LoanNum = a.LoanNum
                     AND (h.ResolType = 'XFER' OR h.Channel = 'Bulk')
               )
@@ -480,7 +480,7 @@ class B2BPricingReporter:
               AND a.FundedLoanAmt > 0
               AND a.MortgageType <> 'Reverse'
               AND NOT EXISTS (
-                  SELECT 1 FROM Analytics_Rpt.md.B2BPricingHist h
+                  SELECT 1 FROM Analytics_Rpt.md.B2BPricingHist2 h
                   WHERE h.LoanNum = a.LoanNum
                     AND (h.ResolType = 'XFER' OR h.Channel = 'Bulk')
               )
